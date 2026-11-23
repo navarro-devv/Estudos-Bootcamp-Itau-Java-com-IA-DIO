@@ -1,6 +1,6 @@
 # Exercícios de lógica de programação
 
-Este diretório contém os enunciados dos quatro exercícios e o código enviado para resolvê-los em [`Main.java`](Main.java). Solicitei para o Copilot acrescentar apenas um pequeno menu com "cases" no início do script do meu código, para facilitar a seleção/execução de qual método (sendo cada metódo uma resolução) escolher que preferir avaliar.
+Este diretório contém os enunciados dos quatro exercícios e o código enviado para resolvê-los em [`Main.java`](Main.java). Solicitei para o Copilot acrescentar apenas um pequeno menu com "case[...]" para que o usuário possa escolher qual exercício executar. O Exercício 5 foi inserido no mesmo menu.
 
 ## Exercício 1 — Tabuada
 
@@ -23,13 +23,13 @@ O código apresenta a classificação com as condições implementadas originalm
 
 ## Exercício 3 — Pares ou ímpares no intervalo
 
-**Enunciado:** leia um primeiro número, um segundo número maior que o primeiro e a escolha entre pares e ímpares. Exiba os números do tipo escolhido dentro do intervalo, incluindo os números informados, em ordem decrescente.
+**Enunciado:** leia um primeiro número, um segundo número maior que o primeiro e a escolha entre pares e ímpares. Exiba os números do tipo escolhido dentro do intervalo, incluindo os números informados.
 
 **Observação:** o código original percorre o intervalo de `num1` até `num2`, portanto exibe os resultados em ordem crescente. A lógica foi preservada, conforme solicitado.
 
 ## Exercício 4 — Divisões com resto zero
 
-**Enunciado:** leia um número inicial e, em seguida, outros números. Ignore números menores que o inicial. Continue enquanto o número informado dividido pelo inicial tiver resto zero; encerre quando houver resto diferente de zero.
+**Enunciado:** leia um número inicial e, em seguida, outros números. Ignore números menores que o inicial. Continue enquanto o número informado dividido pelo inicial tiver resto zero; encerre quando a divisão tiver resto diferente de zero.
 
 O número inicial não pode ser zero, pois não é possível dividir por zero.
 
@@ -41,6 +41,12 @@ O número inicial não pode ser zero, pois não é possível dividir por zero.
 >
 > O que faltou foi principalmente entender como organizar a repetição.
 
+## Exercício 5 — Controle de um carro
+
+**Enunciado:** escreva um código onde controlamos as funções de um carro, com opções para ligar, desligar, acelerar, diminuir a velocidade, virar para a esquerda/direita, verificar a velocidade e trocar a marcha.
+
+O carro começa desligado, em ponto morto e com velocidade igual a zero. A resolução controla as seis marchas e seus respectivos limites de velocidade, impede acelerar em ponto morto e permite virar somente entre 1 km/h e 40 km/h. O carro só pode ser desligado em ponto morto com velocidade zero.
+
 ## Como executar
 
 Com o JDK instalado, compile e execute a partir da raiz do repositório:
@@ -50,4 +56,4 @@ javac exercicios/Main.java
 java -cp exercicios Main
 ```
 
-O menu permite selecionar um dos quatro exercícios.
+O menu permite selecionar um dos cinco exercícios.
