@@ -1,160 +1,172 @@
 import java.util.Scanner;
 
-public class Petshop {
-    private static final int CAPACIDADE_MAXIMA_AGUA = 30;
-    private static final int CAPACIDADE_MAXIMA_SHAMPOO = 10;
-    private static final int CONSUMO_AGUA_BANHO = 10;
-    private static final int CONSUMO_SHAMPOO_BANHO = 2;
-    private static final int CONSUMO_AGUA_LIMPEZA = 3;
-    private static final int CONSUMO_SHAMPOO_LIMPEZA = 1;
-    private static final int QUANTIDADE_ABASTECIMENTO = 2;
-
-    private static int litrosAgua = 0;
-    private static int litrosShampoo = 0;
-    private static boolean temPetNaMaquina = false;
-    private static boolean petEstaLimpo = false;
-    private static boolean maquinaEstaLimpa = true;
+public class Main {
 
     public static void main(String[] args) {
-        try (Scanner scanner = new Scanner(System.in)) {
-            int opcao;
-            do {
-                exibirMenu();
-                opcao = scanner.nextInt();
-
-                switch (opcao) {
-                    case 1 -> darBanho();
-                    case 2 -> abastecerAgua();
-                    case 3 -> abastecerShampoo();
-                    case 4 -> verificarNivelAgua();
-                    case 5 -> verificarNivelShampoo();
-                    case 6 -> verificarPetNaMaquina();
-                    case 7 -> colocarPetNaMaquina();
-                    case 8 -> retirarPetDaMaquina();
-                    case 9 -> limparMaquina();
-                    case 0 -> System.out.println("Encerrando o controle do petshop.");
-                    default -> System.out.println("Opção inválida. Escolha uma opção do menu.");
+        var scan = new Scanner(System.in);
+        System.out.println("Olá! Como você gostaria de ser chamado (a)?");
+        var apelido = scan.next();
+        System.out.printf("Bem vindo ao nosso petshop %s!\n", apelido);
+        int litrosAgua = 0;
+        int litrosShampoo = 0;
+        boolean temPetNaMaquina = false;
+        boolean petEstaLimpo = false;
+        boolean maquinaEstaLimpa = true;
+        boolean maquinaLigada = true;
+        do {
+            // Menu principal da máquina
+            System.out.println("Antes de dar banho no seu pet, é necessário verificar as condições da máquina: ");
+            System.out.println("1 - Verificar nível de água");
+            System.out.println("2 - Verificar o nível de shampoo");
+            System.out.println("3 - Verificar se tem pet na máquina de banho");
+            System.out.println("4 - Limpar máquina");
+            System.out.println("5 - Continuar para o banho");
+            System.out.println("6 - Desligar a máquina");
+            var opcao = scan.nextInt();
+            if (opcao == 1) {
+                // Verificando o nível de água
+                scan.nextLine();
+                System.out.printf("O nível de água da máquina é de: %s\n", litrosAgua);
+                System.out.println("Cada banho realizado irá consumir 10 litros de água");
+                if (litrosAgua < 10) {
+                    System.out.println("Quantidade de água insuficiente para dar banho no pet. É necessário abastecer a máquina!");
+                    System.out.println("A máquina tem capacidade máxima de 30 litros de água");
+                    System.out.println("Deseja abastecer a máquina com 2 litros de água? (s/n)");
+                    String resposta = scan.nextLine();
+                    if (resposta.equals("s") && litrosAgua +2 <= 30) {
+                        System.out.println("Ok, abastecendo a máquina com 2 litros de água!");
+                        litrosAgua += 2;
+                    } else {
+                        System.out.println("Abastecimento negado manualmente ou capacidade máxima de água atingida.");
+                    }
+                } else {
+                    System.out.println("A máquina possui água suficiente para o banho. Agora, verifique o nível de shampoo.");
                 }
-            } while (opcao != 0);
-        }
-    }
-
-    private static void exibirMenu() {
-        System.out.println("\n===== Controle de banho do petshop =====");
-        System.out.println("1 - Dar banho no pet");
-        System.out.println("2 - Abastecer água (2 litros)");
-        System.out.println("3 - Abastecer shampoo (2 litros)");
-        System.out.println("4 - Verificar nível de água");
-        System.out.println("5 - Verificar nível de shampoo");
-        System.out.println("6 - Verificar se tem pet na máquina");
-        System.out.println("7 - Colocar pet na máquina");
-        System.out.println("8 - Retirar pet da máquina");
-        System.out.println("9 - Limpar máquina");
-        System.out.println("0 - Sair");
-        System.out.print("Escolha uma opção: ");
-    }
-
-    private static void darBanho() {
-        if (!temPetNaMaquina) {
-            System.out.println("Não há pet na máquina. Coloque um pet antes de iniciar o banho.");
-            return;
-        }
-        if (!maquinaEstaLimpa) {
-            System.out.println("A máquina está suja. Limpe-a antes de dar o banho.");
-            return;
-        }
-        if (litrosAgua < CONSUMO_AGUA_BANHO || litrosShampoo < CONSUMO_SHAMPOO_BANHO) {
-            System.out.println("Água ou shampoo insuficiente para realizar o banho.");
-            return;
-        }
-        if (petEstaLimpo) {
-            System.out.println("Este pet já está limpo.");
-            return;
-        }
-
-        litrosAgua -= CONSUMO_AGUA_BANHO;
-        litrosShampoo -= CONSUMO_SHAMPOO_BANHO;
-        petEstaLimpo = true;
-        System.out.println("Banho realizado! Foram utilizados 10 litros de água e 2 litros de shampoo.");
-    }
-
-    private static void abastecerAgua() {
-        if (litrosAgua + QUANTIDADE_ABASTECIMENTO > CAPACIDADE_MAXIMA_AGUA) {
-            System.out.printf("Abastecimento não realizado. A capacidade máxima é de %d litros de água.%n",
-                    CAPACIDADE_MAXIMA_AGUA);
-            return;
-        }
-        litrosAgua += QUANTIDADE_ABASTECIMENTO;
-        System.out.printf("Foram adicionados 2 litros de água. Nível atual: %d litros.%n", litrosAgua);
-    }
-
-    private static void abastecerShampoo() {
-        if (litrosShampoo + QUANTIDADE_ABASTECIMENTO > CAPACIDADE_MAXIMA_SHAMPOO) {
-            System.out.printf("Abastecimento não realizado. A capacidade máxima é de %d litros de shampoo.%n",
-                    CAPACIDADE_MAXIMA_SHAMPOO);
-            return;
-        }
-        litrosShampoo += QUANTIDADE_ABASTECIMENTO;
-        System.out.printf("Foram adicionados 2 litros de shampoo. Nível atual: %d litros.%n", litrosShampoo);
-    }
-
-    private static void verificarNivelAgua() {
-        System.out.printf("Nível de água: %d/%d litros.%n", litrosAgua, CAPACIDADE_MAXIMA_AGUA);
-    }
-
-    private static void verificarNivelShampoo() {
-        System.out.printf("Nível de shampoo: %d/%d litros.%n", litrosShampoo, CAPACIDADE_MAXIMA_SHAMPOO);
-    }
-
-    private static void verificarPetNaMaquina() {
-        System.out.println(temPetNaMaquina ? "Há um pet na máquina." : "A máquina está vazia.");
-    }
-
-    private static void colocarPetNaMaquina() {
-        if (temPetNaMaquina) {
-            System.out.println("A máquina já contém um pet. Só é permitido um pet por vez.");
-        } else if (!maquinaEstaLimpa) {
-            System.out.println("A máquina está suja. Limpe-a antes de colocar outro pet.");
-        } else {
-            temPetNaMaquina = true;
-            petEstaLimpo = false;
-            System.out.println("Pet colocado na máquina.");
-        }
-    }
-
-    private static void retirarPetDaMaquina() {
-        if (!temPetNaMaquina) {
-            System.out.println("Não há pet para retirar.");
-            return;
-        }
-
-        temPetNaMaquina = false;
-        if (!petEstaLimpo) {
-            maquinaEstaLimpa = false;
-            System.out.println("Pet retirado. Como ele não foi limpo, a máquina precisa ser limpa antes de receber outro pet.");
-        } else {
-            System.out.println("Pet limpo retirado da máquina.");
-        }
-        petEstaLimpo = false;
-    }
-
-    private static void limparMaquina() {
-        if (temPetNaMaquina) {
-            System.out.println("Retire o pet antes de limpar a máquina.");
-            return;
-        }
-        if (maquinaEstaLimpa) {
-            System.out.println("A máquina já está limpa.");
-            return;
-        }
-        if (litrosAgua < CONSUMO_AGUA_LIMPEZA || litrosShampoo < CONSUMO_SHAMPOO_LIMPEZA) {
-            System.out.println("Água ou shampoo insuficiente para limpar a máquina. São necessários 3 litros de água e 1 litro de shampoo.");
-            return;
-        }
-
-        litrosAgua -= CONSUMO_AGUA_LIMPEZA;
-        litrosShampoo -= CONSUMO_SHAMPOO_LIMPEZA;
-        maquinaEstaLimpa = true;
-        System.out.println("Máquina limpa! Foram utilizados 3 litros de água e 1 litro de shampoo.");
+            } else if (opcao == 2) {
+                // Verificando o nível de shampoo
+                scan.nextLine();
+                System.out.printf("Na máquina contém %s litros de shampoo\n", litrosShampoo);
+                System.out.println("Cada banho realizado irá consumir 2 litros de shampoo");
+                if (litrosShampoo < 2) {
+                    System.out.println("Banho impossibilitado. Abasteça a máquina com shampoo!");
+                    System.out.println("A máquina tem capacidade máxima de 10 litros de shampoo");
+                    System.out.println("Deseja abastecer a máquina com 2 litros de shampoo? (s/n)");
+                    String resposta = scan.nextLine();
+                    if (resposta.equals("s") && litrosShampoo +2 <= 10) {
+                        System.out.println("Ok, abastecendo a máquina com 2 litros de shampoo!");
+                        litrosShampoo += 2;
+                    } else {
+                        System.out.println("Abastecimento negado manualmente ou capacidade máxima de shampoo atingida.");
+                    }
+                } else {
+                    System.out.println("A máquina possui shampoo suficiente para o banho. Agora, verifique se possui um pet no banho");
+                }
+            } else if (opcao == 3) {
+                // Verificar se tem pet na maquina de banho
+                scan.nextLine();
+                System.out.println("É permitido somente 1 pet por vez na máquina de banho");
+                if (temPetNaMaquina) {
+                    System.out.println("Para dar banho em seu pet, é necessário tirar o pet atual da máquina");
+                    System.out.println("Se o pet for retirado da máquina sem estar limpo, será necessário limpar a máquina para permitir a entrada de outro pet");
+                    System.out.printf("O pet que está na máquina está limpo? (%s) Deseja tirar o pet atual da máquina? (s/n)\n", petEstaLimpo);
+                    String resposta = scan.nextLine();
+                    if (resposta.equals("s")) {
+                        System.out.println("Ok. Pet retirado da máquina!");
+                        temPetNaMaquina = false;
+                        if (!petEstaLimpo) {
+                            System.out.println("A máquina de banho foi suja, é necessário limpar a máquina antes de seu uso!");
+                            maquinaEstaLimpa = false;
+                        }
+                    } else {
+                        System.out.println("O pet permanecerá na máquina.");
+                    }
+                } else if (!temPetNaMaquina) {
+                    System.out.println("A máquina de banho está vazia. Você pode continuar!");
+                }
+            } else if (opcao == 4) {
+                // Limpar a máquina de banho
+                scan.nextLine();
+                if (!maquinaEstaLimpa) {
+                    System.out.println("É necessário limpar a máquina de banho antes de dar banho em seu pet");
+                    System.out.println("A limpeza da máquina irá consumir 3 litros de água e 1 litro de shampoo");
+                    System.out.println("Deseja limpar a máquina de banhos? (s/n)");
+                    String resposta = scan.nextLine();
+                    if (resposta.equals("s") && litrosAgua >= 3 && litrosShampoo >= 1 && !temPetNaMaquina) {
+                        litrosAgua -= 3;
+                        litrosShampoo -= 1;
+                        maquinaEstaLimpa = true;
+                        System.out.println("Limpeza na máquina de banhos realizada!");
+                    } else {
+                        System.out.println("Limpeza da máquina negada manualmente ou quantidade de água e/ou shampoo insuficiente(s)!");
+                    }
+                } else {
+                    System.out.println("A máquina de banhos já está limpa!");
+                }
+            } else if (opcao == 5) {
+                // Continuar para o banho
+                scan.nextLine();
+                if (litrosAgua >= 10 && litrosShampoo >= 2 && maquinaEstaLimpa && !temPetNaMaquina) {
+                    System.out.println("Condições atendidas. Você pode dar banho em seu pet");
+                    System.out.println("Agora, coloque seu pet na máquina para darmos um banho nele!");
+                    System.out.println("Deseja colocar seu pet na máquina? (s/n)");
+                    String resposta = scan.nextLine();
+                    if (resposta.equals("s")) {
+                        temPetNaMaquina = true;
+                        petEstaLimpo = false;
+                        System.out.println("Pet colocado na máquina!");
+                        System.out.println("Deseja dar um banho em seu pet? (s/n)");
+                        String resposta2 = scan.nextLine();
+                        if (resposta2.equals("s")) {
+                            System.out.println("Dando banho em seu pet");
+                            litrosAgua -= 10;
+                            litrosShampoo -= 2;
+                            System.out.println(".........................");
+                            System.out.println("=========================");
+                            System.out.println("Banho finalizado!");
+                            petEstaLimpo = true;
+                            System.out.println("Deseja retirar seu pet da máquina? (s/n)");
+                            String resposta1 = scan.nextLine();
+                            if (resposta1.equals("s")) {
+                                System.out.println("Pet retirado da máquina!");
+                                temPetNaMaquina = false;
+                                if (!petEstaLimpo) {
+                                    System.out.println("A máquina de banho foi suja, é necessário limpar a máquina antes de seu uso!");
+                                    maquinaEstaLimpa = false;
+                                }
+                            } else {
+                                System.out.println("O pet permanecerá na máquina");
+                            }
+                        }
+                    } else {
+                        System.out.println("Máquina vazia. Coloque seu pet na máquina para dar um banho nele!");
+                    }
+                } else {
+                    System.out.println("As condições para dar banho no pet não foram atendidas. Verifique as condições da máquina!");
+                }
+            } else if (opcao == 6) {
+                // Desligando a máquina
+                scan.nextLine();
+                if (temPetNaMaquina) {
+                    System.out.println("A máquina não pode ser desligada com um pet dentro dela");
+                    System.out.println("Deseja retirar o pet de dentro da máquina? (s/n)");
+                    String resposta1 = scan.nextLine();
+                    if (resposta1.equals("s")) {
+                        System.out.println("Pet retirado da máquina!");
+                        temPetNaMaquina = false;
+                        System.out.println("A máquina pode ser desligada");
+                    } else {
+                        System.out.println("A máquina não pode ser desligada com um pet dentro dela!");
+                    }
+                }
+                System.out.println("Deseja desligar a máquina (s/n)?");
+                String resposta1 = scan.nextLine();
+                if (resposta1.equals("s")) {
+                    System.out.println("Desligando máquina...");
+                    maquinaLigada = false;
+                } else {
+                    System.out.println("A máquina permacerá ligada.");
+                }
+            }
+        } while (maquinaLigada);
     }
 }
