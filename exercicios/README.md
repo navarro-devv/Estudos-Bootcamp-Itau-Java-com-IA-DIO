@@ -1,4 +1,4 @@
-# Exercícios de lógica de programação
+# Exercícios de lógica de programação em Java
 
 Este diretório contém os enunciados dos meus exercícios realizados e o código enviado para resolvê-los em [`Main.java`](Main.java). Solicitei para o Copilot acrescentar apenas um pequeno menu com "case[...]" para que o usuário possa escolher qual exercício executar. O Exercício 5 foi inserido no mesmo menu.
 
